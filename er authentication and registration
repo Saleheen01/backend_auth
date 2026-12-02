@@ -1,0 +1,10 @@
+src/controllers/auth.controller.js:16: trailing whitespace.
+[32m+[m[32m    const newUser =await userModel.create({[m[41m [m
+src/controllers/auth.controller.js:17: trailing whitespace.
+[32m+[m[32m        username, email, password[m[41m [m
+src/controllers/auth.controller.js:22: trailing whitespace.
+[32m+[m[41m    [m
+src/controllers/auth.controller.js:27: trailing whitespace.
+[32m+[m[41m    [m
+src/controllers/auth.controller.js:28: trailing whitespace.
+[32m+[m[32m    res.status(201).json({[m[41m [m

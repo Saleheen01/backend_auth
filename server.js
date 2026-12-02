@@ -3,8 +3,8 @@ const app =require('./src/app');
 const connectDB = require('./src/db/db');
 
 
-console.log(connectDB);
-console.log(typeof connectDB);
+// console.log(connectDB);
+// console.log(typeof connectDB);
 
 connectDB();
 
