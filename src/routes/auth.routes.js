@@ -3,24 +3,16 @@ const authController = require('../controllers/auth.controller');
 
 const router = express.Router();
 
-
+/*POST /api/auth/register - Register a new user */
+router.post('/register', authController.registerUser);
 
 router.get('/test', (req, res) => {
-    res.status(200).send('Auth router is working!');
+    console.log('Cookie:', req.cookies);
+    res.json(
+        {message: 'Test route!',
+            cookies: req.cookies,
+        }
+    )
 });
 
-router.post('/register', authController.registerUser)
-
 module.exports = router;
-
-/*
-    const express = require('express');
-const { registerUser } = require('../controllers/auth.controller');
-
-const router = express.Router();
-
-router.post('/register', registerUser);
-
-module.exports = router;
-
-*/
