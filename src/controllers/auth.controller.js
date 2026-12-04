@@ -2,12 +2,24 @@ const userModel = require('../models/user.model');
 const jwt = require('jsonwebtoken');
 
 async function registerUser(req, res) {
+
     const { username, email, password } = req.body;
+
+    const isuserExist = await userModel.findOne({ 
+        email 
+    });
+
+    if (isuserExist) {
+        return res.status(409).json({ 
+            message: 'User already exists'
+        });
+    }
 
     const newUser =await userModel.create({ 
         username, email, password 
-
     });
+
+
 
     const token = jwt.sign({
     
@@ -23,6 +35,8 @@ async function registerUser(req, res) {
         user: newUser,
         
     });
+
+
 }
 
 module.exports = { registerUser };
